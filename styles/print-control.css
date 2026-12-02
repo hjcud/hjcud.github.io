@@ -20,3 +20,16 @@ html:has(#portfolio-pdf-dialog[open]){overflow:hidden}
 .pdf-dialog-actions .pdf-dialog-download:hover{border-color:#205c8c;background:#205c8c}
 @media(max-width:480px){#portfolio-pdf-dialog{padding:24px}#portfolio-pdf-dialog h2{font-size:20px}.pdf-dialog-actions button{min-height:44px}}
 @media print{#portfolio-pdf-dialog{display:none!important}}
+.pdf-quality-options{display:grid;gap:9px;margin:18px 0 10px;padding:0;border:0}
+.pdf-quality-option{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid #d6e1e9;border-radius:6px;cursor:pointer}
+.pdf-quality-option:has(input:checked){border-color:#729ab9;background:#f3f8fc}
+.pdf-quality-option:has(input:focus-visible){outline:2px solid #739bb9;outline-offset:2px}
+.pdf-quality-option input{flex:none;margin:0;accent-color:#286ea5}
+.pdf-quality-option>span{display:block;flex:1;min-width:0}
+.pdf-quality-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#355d7b;font-size:14px;line-height:1.7}
+.pdf-quality-heading small{flex:none;color:#688297;font-size:12px;font-variant-numeric:tabular-nums}
+.pdf-quality-description{display:block;margin-top:2px;color:#718698;font-size:12px;line-height:1.7}
+#portfolio-pdf-dialog .pdf-same-content{font-size:12px;color:#6b8192}
+#portfolio-pdf-dialog .pdf-download-message{font-size:12px;color:#647d90;margin-top:10px}
+.pdf-download-message:empty{display:none}
+.pdf-dialog-download:disabled{opacity:.55;cursor:wait}

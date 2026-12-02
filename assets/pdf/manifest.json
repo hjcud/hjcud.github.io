@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T11:23:34.039861+00:00",
+  "pages": 6,
+  "indexSha256": "10ff8b94c29d670cceba78f749601db3a687d65e2a2f195eaf8f8aee13701530",
+  "files": {
+    "high": {
+      "url": "portfolio-high-quality.pdf",
+      "filename": "손현준_포트폴리오_고화질.pdf",
+      "bytes": 16760525,
+      "sha256": "5bb78ce5b8a8da84ea7c7f777df6c9c565b000810e2215ab299f722944761aa5"
+    },
+    "submission": {
+      "url": "portfolio-submission.pdf",
+      "filename": "손현준_포트폴리오_제출용.pdf",
+      "bytes": 9781063,
+      "sha256": "dc158565df23e18aae119fe173c28e39ec55fef62c8db0e9bcd6362c3a895756"
+    }
+  },
+  "verification": {
+    "identicalTextAndDrawingCommands": true,
+    "identicalLinksAndPageSizes": true,
+    "pages": [
+      {
+        "page": 1,
+        "characters": 1284,
+        "links": 10
+      },
+      {
+        "page": 2,
+        "characters": 1287,
+        "links": 0
+      },
+      {
+        "page": 3,
+        "characters": 1813,
+        "links": 3
+      },
+      {
+        "page": 4,
+        "characters": 1146,
+        "links": 2
+      },
+      {
+        "page": 5,
+        "characters": 1467,
+        "links": 1
+      },
+      {
+        "page": 6,
+        "characters": 1608,
+        "links": 1
+      }
+    ],
+    "jpegQuality": 80,
+    "compressedImages": [
+      {
+        "object": 184,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "object": 2724,
+        "width": 842,
+        "height": 1192
+      },
+      {
+        "object": 2751,
+        "width": 842,
+        "height": 1192
+      },
+      {
+        "object": 2754,
+        "width": 842,
+        "height": 1192
+      },
+      {
+        "object": 2757,
+        "width": 842,
+        "height": 1192
+      },
+      {
+        "object": 2760,
+        "width": 842,
+        "height": 1192
+      },
+      {
+        "object": 2822,
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "object": 3199,
+        "width": 1286,
+        "height": 964
+      },
+      {
+        "object": 3225,
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  "sources": {
+    "index.html": "10ff8b94c29d670cceba78f749601db3a687d65e2a2f195eaf8f8aee13701530",
+    "scripts/portfolio-pdf-renderer.js": "044ba2f365fa29bcf006a6e9780dc1c1698683053f2b7dfc01341410a428f027",
+    "styles/portfolio-print.css": "0e52e7b0d2357466ea69dcac12e01575d053d389242f743028745a9e9c197fa5",
+    "styles/baro-print.css": "00817151aafc55cb6875cb6a7a61ce6e9c699eacbf20ecd457d765733ca1c7c4",
+    "scripts/app.js": "aaa7f9bdd9672e3f596f7e668786c1d3fe2c0aba4ded31cb15eae27ba5a373c9",
+    "scripts/baro-stt-motion.js": "cd87ca52eeef5a0262e3874a27213c80970e021978fffd30a0e72245588d2981",
+    "scripts/carousel-controls.js": "95473eca6523fa2fbd557c838b9ed8f7a5e60dab05cce5582e16e551580139b3",
+    "scripts/measurement-note.js": "67cc3791bc47ee97e28f98d1b2c7f2354d4b1784b3017f8bea1d55a0bc781e43",
+    "scripts/pixel-mat-connector.js": "d12188bce5ff3d539c9a07f3da7b623e6b4a88c1f9212f092efb2029bf96727e",
+    "scripts/profile-skills.js": "bea928d2de20ce9e635460b62405e2b334396f4b085d3025270c4f26079ba7be",
+    "scripts/project-entry.js": "b8d921a56a49045b39904668bf8a5e576c85bca43b2b9bce0abded24bbdee1ef",
+    "scripts/shimanami/flight-view.js": "cfa95280abdfffa76cff4f408d3c5bf023f6943c76369c1d0135cff850afd9d2",
+    "scripts/shinjuku/traffic-comparisons.js": "15290d8d6ccf367a3ee273b88cb648cafed3c9e8d0fa78ad209b39d5fc07b0d6",
+    "scripts/shinjuku/traffic-view.js": "a99d173350f8a6c0f2192c0031db885597c723034e1d8f21a7ec9ad610378256",
+    "scripts/timeline-preview.js": "923589d2289f56ad320074e7d6a002ce0f2e3456f2980696f2c6fa205b93eff8",
+    "styles/annotations.css": "b3b957346f6258c6f4749b79b2dcee9fb428c89a73ea4cdb03be76c56556dd96",
+    "styles/base.css": "51e4d7dcf37325edec772cc3c5f58150b94c9663a617e23c69ac6b4e8d3163b5",
+    "styles/carousel-controls.css": "72161b496e1b11c45b9792eebd63a842ce21615f2978732cc989218321cfd2ba",
+    "styles/editorial.css": "6b36689cc0d60c2e2f96f630100889947c36df93be7141d1d7bac98beeba9d1a",
+    "styles/measurement-note.css": "e27a6de70e7b4c1b6b028365469ccc137a59c99ccdf9d7b9b7f7494d27994b1b",
+    "styles/portfolio-refinements.css": "ec670994efb61b6b29c8e1075d1b62cb96a26f9adf33ec97a0ea8ac87aaea1f6",
+    "styles/print-control.css": "2f64729a45188a5f65c5389f314a0956bb40764599f190ba527ccc8ad977c898",
+    "styles/problem-solving.css": "95be61d328a4f17497405de0f5df98a3a7963f4f53bf9f57ab04139a77f6eac1",
+    "styles/profile.css": "9491aabf02d31c266809e7f10592b51a8d78c0e7b613c38096dc435a01f62efe",
+    "styles/project-case-summaries.css": "3350b696e5183bd1edc232993dae47aaebbed3b677c4f3af57a5e84472430034",
+    "styles/project-details.css": "bba902a4b60ec9528c4f0504d599d07b889208e27b39be7d2932df6bab8298f9",
+    "styles/project-entry.css": "e9f20287df0d22c8b5de42d77fa4c809413c8bffdeae7d95e69b91e04032f82b",
+    "styles/project-reading.css": "7583e7512867283299edaa9ab8926151520322f0b7ce1493ec04802d9956c115",
+    "styles/project-tags.css": "090a50b7ab8139d4a0a4536fe7e59b9286c9a8668f82142a92eaadbc0186bcc8",
+    "styles/projects/baro-ai.css": "6a90b0844fad924736a473158dbe0f9bb53e2c27adb642030abf03a603edc488",
+    "styles/projects/baro-stt.css": "14782a9b28c24db1456793ab2e6a8e2cb3d6fd19cdd39dc108ac9bf9fb5bed83",
+    "styles/projects/baro.css": "a1722fcb0e0189fa6afdecc81710d17112cd4d6fb7b091943eb232414e244545",
+    "styles/projects/pixel-mat.css": "e1f1d69300c27f8d124ee00ee600f68fdb5fada0fd906a12a46abbd68b85badb",
+    "styles/projects/shimanami.css": "262475bf1197c57787f4f0340cdfe66b1d1943432a96a64c386478533533d265",
+    "styles/projects/shinjuku.css": "6cfd619a19de7be2b1716a43840436ef09729bac5989f2b71835904cc4cfecc7",
+    "styles/reduced-motion.css": "b853015a8ba5e7a36ed21b6c202f07d809d2a932478451c9a980faf4a9699d95",
+    "styles/skills.css": "f7f5dccc5cf2c9686b748967429d31ebd5f9ae15c0af70a475178d82e51001cf",
+    "styles/timeline-layout.css": "aeee615c843e000b7f33a4d2b94b9d8da0788006d6b8f62d5fee30c87ce40ce8",
+    "styles/timeline-preview.css": "40fabc6aa19713519be9afa487812466309363b7654e7548595796d71ad6ccd3",
+    "styles/traffic-diagrams-compact.css": "126f4224c4b962c2676f9a85f4ce52e6ce6d950d0a4cc6755d9d2346b4f57f4e"
+  }
+}

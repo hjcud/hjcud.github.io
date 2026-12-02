@@ -3,135 +3,70 @@
  const button=document.getElementById('portfolio-pdf');
  const status=document.getElementById('portfolio-pdf-status');
  if(!button)return;
- const $=(selector,root=document)=>root.querySelector(selector);
- const element=tag=>document.createElement(tag);
- window.portfolioPrintClone=source=>{
-  const copy=source.cloneNode(true),originals=[source,...source.querySelectorAll('*')],clones=[copy,...copy.querySelectorAll('*')];
-  originals.forEach((original,i)=>{
-   const clone=clones[i];
-   for(const attribute of ['src','href']){
-    const value=clone.getAttribute(attribute);
-    if(value&&!value.startsWith('#'))clone.setAttribute(attribute,new URL(value,document.baseURI).href);
-   }
-   if(original.namespaceURI==='http://www.w3.org/2000/svg'&&/^(path|rect|circle|ellipse|line|polyline|polygon|text)$/.test(original.localName)){
-    const style=getComputedStyle(original);
-    for(const name of ['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','paint-order','text-anchor'])clone.style.setProperty(name,style.getPropertyValue(name));
-   }
-   if(clone instanceof HTMLImageElement){clone.loading='eager';clone.removeAttribute('srcset');}
-  });
-  return copy;
- };
- const clone=window.portfolioPrintClone;
- function screenStyles(target){
-  const imports=new Set();
-  const absoluteUrls=(css,base)=>css.replace(/url\(\s*(['"]?)(.*?)\1\s*\)/g,(match,quote,url)=>url.startsWith('#')?match:'url("'+new URL(url,base).href+'")');
-  const rules=(list,base)=>[...list].map(rule=>{
-   if(rule.type===CSSRule.IMPORT_RULE){imports.add(rule.href);return '';}
-   if(rule.type===CSSRule.MEDIA_RULE){
-    const media=rule.conditionText.split(',').filter(query=>!/\bprint\b/.test(query)).map(query=>query.replace(/\bscreen\b/g,'all')).join(',');
-    return media&&target.matchMedia(media).matches?rules(rule.cssRules,base):'';
-   }
-   return absoluteUrls(rule.cssText,base).replace(/(-?\d*\.?\d+)(?:s|l|d)?v(w|h|min|max)\b/g,(match,value,axis)=>{
-    const size=axis==='w'?1440:axis==='h'?900:axis==='min'?900:1440;
-    return (Number(value)*size/100)+'px';
-   });
-  }).join('\n');
-  const css=[...document.styleSheets].map(sheet=>rules(sheet.cssRules,sheet.href||document.baseURI)).join('\n');
-  return {css,imports:[...imports]};
- }
- async function waitForSnapshots(){
-  const start=Date.now();
-  const required=['traffic','flight','comparisons','pixelConnector'];
-  if(document.querySelector('#i2s-flow-diagram'))required.push('harness');
-  while(!required.every(key=>typeof window.portfolioPrintSnapshots?.[key]==='function')){
-   if(Date.now()-start>15000)throw Error('시연 준비 시간을 초과하였습니다.');
-   await new Promise(resolve=>setTimeout(resolve,50));
-  }
-  return window.portfolioPrintSnapshots;
- }
- function replaceCanvas(root,id,src){
-  const canvas=$('#'+id,root),image=element('img');
-  image.id=id;image.className=canvas.className;image.src=src;
-  image.alt=canvas.getAttribute('aria-label')||'';
-  image.setAttribute('style',canvas.getAttribute('style')||'');
-  canvas.replaceWith(image);
- }
- async function build(){
-  const snapshots=await waitForSnapshots();
-  const traffic=await snapshots.traffic({includeScene:true}),flight=snapshots.flight({includeScene:true});
-  const body=clone(document.body);
-  body.querySelectorAll('script,iframe,dialog,#timeline-preview,#skill-projects,#toast,.case-entry-viewport,.case-entry-picture,.case-entry-logo').forEach(node=>node.remove());
-  const timelineInstruction=$('#projects .timeline-instruction',body);
-  if(timelineInstruction){
-   const webLink=element('a');
-   webLink.href='https://hjcud.github.io/#projects';
-   webLink.textContent='웹 포트폴리오에서 프로젝트별 상세 내용을 확인하실 수 있습니다. ↗';
-   timelineInstruction.replaceChildren(webLink);
-  }
-  body.querySelector('.header')?.classList.remove('is-reading-projects');
-  body.querySelectorAll('.nav-link').forEach(link=>{link.classList.toggle('is-current',link.hash==='#profile');link.removeAttribute('aria-current');});
-  body.querySelectorAll('.case-entry-track').forEach(track=>{
-   track.classList.remove('is-animated');track.removeAttribute('style');track.dataset.entryPhase='settled';
-  });
-  body.querySelectorAll('.project-brand').forEach(brand=>brand.style.visibility='visible');
-  body.querySelectorAll('.project-disclosure, .baro-future-work, .baro-ai-disclosure').forEach(details=>details.open=true);
-  for(const row of snapshots.comparisons())$('[data-comparison="'+row.dataset.comparison+'"]',body).replaceWith(row);
-  const stages=[...body.querySelectorAll('#i2s-flow-diagram .i2s-visual-flow>li')];
-  if(stages.length)snapshots.harness().forEach((stage,i)=>stages[i].replaceWith(stage));
-  $('#shinjuku-simulation',body).replaceWith(traffic.scene);
-  replaceCanvas(body,'traffic-canvas',traffic.image);
-  $('#flight-exhibit',body).replaceWith(flight.scene);
-  replaceCanvas(body,'flight-canvas',flight.image);
-  return body;
- }
- let currentFrame;
- async function prepare(){
-  currentFrame?.remove();
-  const content=await build();
-  const frame=element('iframe');frame.className='portfolio-print-frame';frame.title='포트폴리오 인쇄';frame.setAttribute('aria-hidden','true');
-  Object.assign(frame.style,{position:'fixed',left:'-12000px',top:'0',width:'1440px',height:'900px',border:'0'});
-  document.body.append(frame);currentFrame=frame;
-  const doc=frame.contentDocument;
-  doc.open();doc.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>손현준_포트폴리오</title></head><body></body></html>');doc.close();
-  const styles=screenStyles(frame.contentWindow);
-  const base=doc.createElement('base');base.href=document.baseURI;doc.head.append(base);
-  const style=doc.createElement('style');style.textContent=styles.css;doc.head.append(style);
-  doc.body.replaceWith(doc.importNode(content,true));
-  const stylesheets=[...styles.imports,new URL('styles/portfolio-print.css?v=screen-design-20261125',document.baseURI).href];
-  if(content.querySelector('#baro-sales'))stylesheets.push(new URL('styles/baro-print.css',document.baseURI).href);
-  await Promise.all(stylesheets.map(href=>new Promise((resolve,reject)=>{
-   const link=doc.createElement('link');link.rel='stylesheet';link.href=href;
-   link.onload=resolve;link.onerror=()=>reject(Error('인쇄용 스타일을 불러오지 못하였습니다.'));doc.head.append(link);
-  })));
-  await Promise.all([...doc.images].filter(image=>image.getAttribute('src')).map(image=>image.decode()));
-  await doc.fonts.ready;
-  window.portfolioPrintSnapshots.pixelConnector(doc);
-  await new Promise(resolve=>frame.contentWindow.requestAnimationFrame(()=>frame.contentWindow.requestAnimationFrame(resolve)));
-  frame.dataset.ready='true';return frame;
- }
- const notice=element('dialog');
+ const manifestUrl=new URL('assets/pdf/manifest.json',document.baseURI);
+ const notice=document.createElement('dialog');
  notice.id='portfolio-pdf-dialog';
  notice.setAttribute('aria-labelledby','portfolio-pdf-dialog-title');
  notice.setAttribute('aria-describedby','portfolio-pdf-dialog-description');
- notice.innerHTML='<h2 id="portfolio-pdf-dialog-title">PDF 다운로드</h2><div id="portfolio-pdf-dialog-description"><p class="pdf-dialog-lead">애니메이션은 <strong>제외되어 저장</strong>됩니다.</p><p>프로젝트의 동작을 더 쉽게 이해하려면<br>웹에서 확인하시는 것을 권장합니다.</p></div><form method="dialog" class="pdf-dialog-actions"><button type="submit" value="cancel" autofocus>취소</button><button type="submit" value="download" class="pdf-dialog-download">다운로드</button></form>';
+ notice.innerHTML=`<h2 id="portfolio-pdf-dialog-title">PDF 저장</h2>
+ <div id="portfolio-pdf-dialog-description"><p class="pdf-dialog-lead">애니메이션은 <strong>정지 도식으로 저장</strong>됩니다.</p><p>조작 안내는 제외하고 상세 설명은 펼친 상태로 저장됩니다.<br>PDF 상단에서 웹 포트폴리오로 이동할 수 있습니다.</p></div>
+ <form><fieldset class="pdf-quality-options"><legend class="sr-only">PDF 화질 선택</legend>
+ <label class="pdf-quality-option"><input type="radio" name="quality" value="high"><span><span class="pdf-quality-heading"><strong>고용량 · 고화질</strong><small data-pdf-size="high">불러오는 중</small></span><span class="pdf-quality-description">원본 이미지 화질 유지</span></span></label>
+ <label class="pdf-quality-option"><input type="radio" name="quality" value="submission" checked><span><span class="pdf-quality-heading"><strong>저용량 · 제출용</strong><small data-pdf-size="submission">불러오는 중</small></span><span class="pdf-quality-description">이미지 압축 · 10 MB 미만</span></span></label>
+ </fieldset><p class="pdf-same-content">두 버전의 본문과 링크는 같습니다.</p><p class="pdf-download-message" role="status" aria-live="polite"></p>
+ <div class="pdf-dialog-actions"><button type="button" data-pdf-cancel>취소</button><button type="submit" class="pdf-dialog-download" disabled>PDF 저장</button></div></form>`;
  document.body.append(notice);
- async function download(){
-  button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='PDF 인쇄 화면을 준비하고 있습니다.';
-  try{const frame=await prepare();status.textContent='인쇄 창에서 PDF로 저장을 선택해주세요.';frame.contentWindow.focus();frame.contentWindow.print();}
-  catch(error){console.error(error);status.textContent='PDF 인쇄 화면을 준비하지 못하였습니다. 다시 시도해주세요.';}
-  finally{button.disabled=false;button.removeAttribute('aria-busy');}
+ const form=notice.querySelector('form'),save=notice.querySelector('[type="submit"]'),message=notice.querySelector('.pdf-download-message');
+ let files,controller,generation=0;
+ async function sha256(data){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(b=>b.toString(16).padStart(2,'0')).join('');}
+ async function loadFiles(){
+  const request=++generation;
+  save.disabled=true;files=undefined;message.textContent='';
+  try{
+   const response=await fetch(manifestUrl,{cache:'no-store'});
+   if(!response.ok)throw Error('PDF manifest unavailable');
+   const manifest=await response.json();
+   for(const kind of ['high','submission']){
+    const file=manifest.files?.[kind];
+    if(!file||!Number.isSafeInteger(file.bytes)||file.bytes<=0||!/^[a-f0-9]{64}$/.test(file.sha256))throw Error('Invalid PDF manifest');
+    const url=new URL(file.url,manifestUrl);
+    if(url.origin!==manifestUrl.origin||!url.pathname.startsWith(new URL('.',manifestUrl).pathname))throw Error('Invalid PDF URL');
+    file.url=url.href;
+   }
+   if(manifest.files.submission.bytes>=10000000)throw Error('Submission PDF too large');
+   const index=await fetch(new URL('index.html',document.baseURI),{cache:'no-store'});
+   if(!index.ok||await sha256(new TextEncoder().encode((await index.text()).replace(/\r\n/g,'\n')))!==manifest.indexSha256)throw Error('PDF source outdated');
+   if(!notice.open||request!==generation)return;
+   files=manifest.files;
+   for(const kind of ['high','submission'])notice.querySelector('[data-pdf-size="'+kind+'"]').textContent=(files[kind].bytes/1000000).toFixed(2)+' MB';
+   save.disabled=false;
+  }catch(error){if(notice.open&&request===generation)message.textContent='현재 페이지의 PDF를 불러오지 못하였습니다. 잠시 후 다시 시도해 주세요.';console.error(error);}
  }
- button.addEventListener('click',()=>{
-  notice.returnValue='';
-  notice.showModal();
- });
- notice.addEventListener('close',()=>{
-  if(notice.returnValue==='download')download();
-  else button.focus({preventScroll:true});
- });
+ async function download(event){
+  event.preventDefault();if(!files||controller)return;
+  const kind=new FormData(form).get('quality'),file=files[kind];
+  if(!file)return;
+  controller=new AbortController();save.disabled=true;save.setAttribute('aria-busy','true');message.textContent='PDF 파일을 준비하고 있습니다.';
+  try{
+   const url=new URL(file.url);url.searchParams.set('v',file.sha256.slice(0,12));
+   const response=await fetch(url,{signal:controller.signal});
+   if(!response.ok)throw Error('PDF download failed');
+   const bytes=await response.arrayBuffer();
+   if(bytes.byteLength!==file.bytes||(kind==='submission'&&bytes.byteLength>=10000000)||await sha256(bytes)!==file.sha256)throw Error('PDF verification failed');
+   if(controller.signal.aborted)return;
+   const blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),link=document.createElement('a');
+   link.href=blobUrl;link.download=file.filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),60000);
+   status.textContent=(kind==='submission'?'제출용':'고화질')+' PDF 저장을 시작하였습니다.';notice.close();
+  }catch(error){if(error.name!=='AbortError'){message.textContent='PDF 파일을 저장하지 못하였습니다. 다시 시도해 주세요.';console.error(error);}}
+  finally{controller=undefined;save.disabled=!files;save.removeAttribute('aria-busy');}
+ }
+ button.addEventListener('click',()=>{notice.showModal();loadFiles();});
+ form.addEventListener('submit',download);
+ notice.querySelector('[data-pdf-cancel]').addEventListener('click',()=>notice.close());
+ notice.addEventListener('close',()=>{generation++;controller?.abort();button.focus({preventScroll:true});});
  notice.addEventListener('click',event=>{
   if(event.target!==notice)return;
   const rect=notice.getBoundingClientRect();
-  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)notice.close('cancel');
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)notice.close();
  });
 })();
