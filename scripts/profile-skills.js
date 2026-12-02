@@ -10,14 +10,14 @@ const skillData={
  csharp:{name:'C#',keys:['csharp'],copy:'차량 주행과 비행기의 움직임, 위치 동기화와 화재가 번지는 로직을 구현하였습니다.'},
  udonsharp:{name:'UdonSharp',keys:['udonsharp'],copy:'VRChat의 차량 주행과 스피커 제어, 비행과 상태 동기화를 구현하였습니다.'},
  'ai-skills':{name:'AI 스킬',keys:['ai-skills'],copy:'이미지 생성부터 픽셀 변환과 검사까지 수행하도록 Pixel Mat 스킬을 작성하였습니다. 팀 프로젝트에서는 명세 확인과 테스트 규칙을 담은 스킬을 사용하였습니다.'},
- harness:{name:'AI 하네스',keys:['harness'],copy:'AI 하네스 ‘Stackcord’의 지침에 작업 전에 확인할 명세와 수정할 부분, 테스트 절차를 정리하였습니다. 작업 계획은 Jira로 옮겨 팀과 공유하였습니다.'},
+ harness:{name:'AI 하네스',keys:['harness'],copy:'팀에서 합의한 기능 명세와 API 규칙을 AI가 작업 전에 읽도록 하네스를 구성하였습니다. 작업 계획은 Jira로 옮겨 공유하고, 구현한 코드는 테스트 결과와 함께 검토하였습니다.'},
  git:{name:'Git',keys:['git'],copy:'브랜치에서 작업하고, PR에서 변경 내용을 검토한 뒤 병합하였습니다. 수정할 부분과 병합 순서를 팀 작업 문서에 기록하였습니다.'},
  java:{name:'Java',keys:['java'],copy:'Idea2Strategy의 전략 작성과 백테스트 API, BetterBatter의 백엔드 로직을 Java로 개발하였습니다.'},
  spring:{name:'Spring Boot',keys:['spring'],copy:'Spring Boot로 Idea2Strategy의 전략 작성과 백테스트 API, BetterBatter의 백엔드 기능을 개발하였습니다.'},
- react:{name:'React',keys:['react'],copy:'BetterBatter의 실시간 경기 중계와 경기 예측 화면을 React로 개발하였습니다. 사용자 입력에 따라 화면이 동작하도록 구현하였습니다.'},
+ react:{name:'React',keys:['react'],copy:'BetterBatter에서 실시간 경기 상황을 보여주고, 경기 예측에 참여하는 화면을 React로 개발하였습니다.'},
  typescript:{name:'TypeScript',keys:['typescript'],copy:'BetterBatter의 React 화면을 TypeScript로 개발하였습니다. 경기 중계와 경기 예측 화면의 사용자 입력과 상태를 처리하였습니다.'},
- kotlin:{name:'Kotlin',keys:['kotlin'],copy:'바로영업 Android 앱에서 Kotlin을 사용하여 UI/UX를 수정하였습니다.'},
- compose:{name:'Jetpack Compose',keys:['compose'],copy:'바로영업 Android 앱의 UI/UX를 Jetpack Compose로 수정하였습니다.'}
+ kotlin:{name:'Kotlin',keys:['kotlin'],copy:'바로영업 Android 앱의 UI/UX를 Kotlin으로 개선하였습니다.'},
+ compose:{name:'Jetpack Compose',keys:['compose'],copy:'바로영업 Android 앱의 UI/UX를 Jetpack Compose로 개선하였습니다.'}
 };
 const skillButtons=$$('#skills [data-skill]');
 const skillPanel=$('#skill-projects');

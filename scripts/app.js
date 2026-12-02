@@ -37,7 +37,7 @@ function updateReading() {
      $('.reading-count', readingPosition).textContent = String(active + 1).padStart(2, '0') + ' / ' + String(projects.length).padStart(2, '0');
      $('.reading-name', readingPosition).textContent = project.dataset.title;
      readingPosition.href = '#' + project.id;
-     readingPosition.setAttribute('aria-label', project.dataset.title + ' 상세 처음으로');
+     readingPosition.setAttribute('aria-label', project.dataset.title + ' 상세 설명 처음으로 이동');
    }
  }
  if (active >= 0) {
@@ -82,8 +82,8 @@ $$('[data-icon]').forEach(el=>el.innerHTML=`<svg aria-hidden="true" viewBox="0 0
 const oldTargets = {
  'hinasaki-methods-title':'hinasaki', 'vr-fire-methods-title':'vr-fire',
  'vr-fire-section-title':'vr-fire', 'propro-making-title':'propro',
- 'more-projects':'group-ssafy',
- 'i2s-demo':'i2s-carousel', 'i2s-demo-title':'i2s-carousel'
+ 'more-projects':'idea2strategy', 'group-ssafy':'idea2strategy',
+ 'i2s-demo':'idea2strategy', 'i2s-demo-title':'idea2strategy'
 };
 function hashTarget() {
  let id;
@@ -131,8 +131,13 @@ dialog.addEventListener('close',()=>{
  dialogTrigger?.focus({preventScroll:true});
 });
 const gallery={
+ 'baro-overview':['baro/overview.svg','바로영업 / 앱과 웹 서비스 화면'],
+ 'baro-detail':['baro/product-detail.webp','바로영업 / 고객별 상담 요약'],
+ 'baro-calendar':['baro/product-calendar.webp','바로영업 / 약속 확인과 일정'],
+ 'baro-recommendations':['baro/product-recommendations.webp','바로영업 / 연락할 고객 추천'],
+ 'baro-web':['baro/work.webp','바로영업 / 웹 고객 관리'],
  'pixel-mat-editor':['pixel-mat/editor.png','Pixel Mat / Windows 편집기'],
- 'pixel-mat-map':['pixel-mat/miniworld-showcase/coastal-map.png?v=20261123-building-lines-v14','Miniworld용 리소스 / Unity 배치 테스트'],
+ 'pixel-mat-map':['pixel-mat/miniworld-showcase/coastal-map.png?v=20261123-building-lines-v14','개인 게임 프로젝트용 리소스 / Unity 배치 테스트'],
 
  'shimanami-exhibition':['shimanami/exhibition.webp','Shimanami Ekranoplan / 무사시노미술대학 전시 현장'],
  shinjuku:['shinjuku/street.webp','Shinjuku Live Street / 실제 플레이 화면'],
@@ -155,9 +160,9 @@ $$('[data-video]').forEach(button=>button.addEventListener('click',()=>{
 for(const config of [
  {id:'shinjuku',slides:[['shinjuku','거리 공연'],['shinjuku-community','역 앞 거리']]},
  {id:'shimanami',slides:[['shimanami','바다 위 비행'],['cockpit','조종석']]},
- {id:'i2s',slides:[['i2s-editor','조건을 블록으로 조합하는 전략 편집기'],['i2s-backtest','과거 시세로 전략을 검증하는 백테스트'],['i2s-home','작성한 전략을 모아 보는 전략 목록']]}
+ {id:'i2s',slides:[['i2s-editor','조건을 블록으로 조합하는 전략 편집기'],['i2s-backtest','과거 시세로 전략을 시험하는 백테스트'],['i2s-home','작성한 전략을 모아 보는 전략 목록']]}
 ]){
- const carousel=$('#'+config.id+'-carousel'),images=$$('.carousel-image',carousel);
+ const carousel=$('#'+config.id+'-carousel');if(!carousel)continue;const images=$$('.carousel-image',carousel);
  const interactionRoot=carousel;
  let index=0,visible=false,hover=false,focused=false;
  function show(next,manual=false){

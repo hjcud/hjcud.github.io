@@ -74,6 +74,12 @@
    // Keep desktop introductions in place through a stable reading interval.
    // Taller mobile layouts continue normally so their lower content stays reachable.
    entry.reading=(!mobile||fitsIntroduction)?Math.max(520,Math.min(840,entry.screen*.9)):0;
+   track.style.removeProperty('--entry-stage-height');
+   if(!mobile&&project.querySelector('.project-case-summary')){
+    const introductionHeight=entry.layout.offsetHeight;
+    track.style.setProperty('--entry-stage-height',introductionHeight+'px');
+    entry.reading=fitsIntroduction?Math.min(entry.reading,280):0;
+   }
    track.style.setProperty('--entry-travel',entry.run+'px');
    track.style.setProperty('--entry-reading',entry.reading+'px');
    track.style.height=(stage.offsetHeight+entry.cover+entry.run+entry.reading)+'px';
@@ -126,7 +132,7 @@
    const insetTop=Math.max(0,(pictureTop-logoY)/scale),insetRight=Math.max(0,brand.width-(pictureRight-logoX)/scale);
    const insetBottom=Math.max(0,brand.height-(pictureBottom-logoY)/scale),insetLeft=Math.max(0,(pictureLeft-logoX)/scale);
    lightLogo.style.clipPath=`inset(${insetTop}px ${insetRight}px ${insetBottom}px ${insetLeft}px)`;
-   track.style.setProperty('--entry-copy',ease(clamp((progress-.66)/.26)));
+   track.style.setProperty('--entry-copy',ease(clamp((progress-(entry.project.id==='baro-sales'?.9:.66))/(entry.project.id==='baro-sales'?.1:.26))));
   }
   // The completed state uses the original live carousel and accessible text.
   for(const entry of entries)if(entry.progress>=1)entry.track.style.setProperty('--entry-copy',1);

@@ -41,7 +41,9 @@
  }
  async function waitForSnapshots(){
   const start=Date.now();
-  while(!['traffic','flight','comparisons','harness','pixelConnector'].every(key=>typeof window.portfolioPrintSnapshots?.[key]==='function')){
+  const required=['traffic','flight','comparisons','pixelConnector'];
+  if(document.querySelector('#i2s-flow-diagram'))required.push('harness');
+  while(!required.every(key=>typeof window.portfolioPrintSnapshots?.[key]==='function')){
    if(Date.now()-start>15000)throw Error('시연 준비 시간을 초과하였습니다.');
    await new Promise(resolve=>setTimeout(resolve,50));
   }
@@ -72,10 +74,10 @@
    track.classList.remove('is-animated');track.removeAttribute('style');track.dataset.entryPhase='settled';
   });
   body.querySelectorAll('.project-brand').forEach(brand=>brand.style.visibility='visible');
-  body.querySelectorAll('.project-disclosure').forEach(details=>details.open=true);
+  body.querySelectorAll('.project-disclosure, .baro-future-work, .baro-ai-disclosure').forEach(details=>details.open=true);
   for(const row of snapshots.comparisons())$('[data-comparison="'+row.dataset.comparison+'"]',body).replaceWith(row);
   const stages=[...body.querySelectorAll('#i2s-flow-diagram .i2s-visual-flow>li')];
-  snapshots.harness().forEach((stage,i)=>stages[i].replaceWith(stage));
+  if(stages.length)snapshots.harness().forEach((stage,i)=>stages[i].replaceWith(stage));
   $('#shinjuku-simulation',body).replaceWith(traffic.scene);
   replaceCanvas(body,'traffic-canvas',traffic.image);
   $('#flight-exhibit',body).replaceWith(flight.scene);
@@ -96,6 +98,7 @@
   const style=doc.createElement('style');style.textContent=styles.css;doc.head.append(style);
   doc.body.replaceWith(doc.importNode(content,true));
   const stylesheets=[...styles.imports,new URL('styles/portfolio-print.css?v=screen-design-20261125',document.baseURI).href];
+  if(content.querySelector('#baro-sales'))stylesheets.push(new URL('styles/baro-print.css',document.baseURI).href);
   await Promise.all(stylesheets.map(href=>new Promise((resolve,reject)=>{
    const link=doc.createElement('link');link.rel='stylesheet';link.href=href;
    link.onload=resolve;link.onerror=()=>reject(Error('인쇄용 스타일을 불러오지 못하였습니다.'));doc.head.append(link);

@@ -1,0 +1,8 @@
+#baro-sales .baro-motion-toggle,
+#baro-sales .baro-ai-disclosure-action,
+#baro-sales .baro-future-action{display:none!important}
+#baro-sales .baro-spec-focus{transform:translateY(31px)}
+#baro-sales .baro-lab-results .baro-cer-chart i::after{display:none}
+#baro-sales .baro-ai-disclosure-toggle{grid-template-columns:38px minmax(0,1fr)}
+#baro-sales .baro-future-toggle{grid-template-columns:minmax(0,1fr)}
+#baro-sales :is(.baro-appointment-case,.baro-ai-steps>li,.baro-stt-lab,.baro-next-development){break-inside:avoid}

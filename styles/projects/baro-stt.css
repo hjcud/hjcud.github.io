@@ -1,0 +1,88 @@
+.baro-future-work>.baro-future-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;list-style:none;cursor:pointer;margin-bottom:0}
+.baro-future-toggle::-webkit-details-marker{display:none}
+.baro-future-toggle::marker{content:''}
+.baro-future-toggle>.problem-solving-kicker{grid-column:1;grid-row:1;margin-bottom:12px}
+.baro-future-toggle>h3{grid-column:1;grid-row:2;margin-bottom:0}
+.baro-future-action{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:12px;color:#698297;font-size:12px;white-space:nowrap}
+.baro-future-action i{display:block;width:10px;height:10px;background:linear-gradient(currentColor,currentColor) center/10px 1.3px no-repeat,linear-gradient(currentColor,currentColor) center/1.3px 10px no-repeat}
+.baro-future-close-label{display:none}
+.baro-future-work[open]>.baro-future-toggle{margin-bottom:26px}
+.baro-future-work[open] .baro-future-open-label{display:none}
+.baro-future-work[open] .baro-future-close-label{display:inline}
+.baro-future-work[open] .baro-future-action i{background-size:10px 1.3px,0 0}
+.baro-future-toggle:hover .baro-future-action{color:#315f83}
+.baro-future-toggle:focus-visible{outline:2px solid #7596b0;outline-offset:8px;border-radius:2px}
+@media(max-width:760px){.baro-future-work>.baro-future-toggle{column-gap:14px}.baro-future-action{gap:8px;font-size:11px}.baro-future-toggle>.problem-solving-kicker{grid-column:1/-1}.baro-future-action{grid-row:2}.baro-future-toggle>h3{font-size:19px}}
+@media print{.baro-future-action{display:none}.baro-future-work>.baro-future-toggle{display:block;margin-bottom:20px}.baro-future-work::details-content{content-visibility:visible;display:block}}
+.baro-stt-goal{display:grid;grid-template-columns:minmax(220px,320px) 40px minmax(0,1fr);align-items:center;gap:32px;padding:8px 0 24px;margin-bottom:24px;border-bottom:1px solid #dce4eb}
+.baro-stt-goal>div{display:flex;align-items:center;gap:18px;min-width:0}
+.baro-stt-goal>div>svg{width:42px;height:42px;fill:none;stroke:#829bab;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.baro-stt-goal p{display:flex;flex-direction:column;gap:5px;margin:0}
+.baro-stt-goal p>span{font-size:11px;color:#6e8598;line-height:1.5}
+.baro-stt-goal strong{font-size:19px;font-weight:650;line-height:1.5;color:#516f85;word-break:keep-all}
+.baro-stt-goal p>small{font-size:12px;color:#71899c;line-height:1.7;word-break:keep-all}
+.baro-stt-goal .baro-goal-target>svg{stroke:#567e9c}
+.baro-stt-goal>div>svg:is(.baro-device-icon,.baro-cloud-icon){stroke-width:1.7}
+.baro-device-shell{fill:#fff}
+.baro-stt-goal .baro-device-screen{fill:#e5eef5;stroke:none}
+.baro-stt-goal .baro-device-audio{stroke-width:1.5}
+.baro-cloud-icon>path:first-child{fill:#edf3f8}
+.baro-goal-target strong{color:#305e7f}
+.baro-stt-goal .baro-goal-target p>span{color:#547b98}
+.baro-goal-connector{width:40px;height:24px;fill:none;stroke:#a0b6c6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.baro-stt-study .baro-stt-context{max-width:1060px;margin-bottom:26px;font-size:14px;line-height:1.9}
+.baro-stt-lab{background:#fff;border:1px solid #dce4eb;border-radius:5px;padding:23px 28px 0}
+.baro-lab-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.baro-lab-heading p{font-size:10px;color:#8296a6;line-height:1.5;margin:0 0 6px}
+.baro-lab-heading h4{font-size:18px;font-weight:650;line-height:1.5;color:#34576f;margin:0}
+.baro-lab-comparison{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:center}
+.baro-learning-figure{margin:0;min-width:0}
+.baro-learning-figure>svg{display:block;width:100%;height:auto;overflow:visible}
+.baro-learning-figure>.baro-learning-narrow{display:none}
+.baro-lab-input{font-family:inherit;font-size:16px;fill:#56758c}
+.baro-lab-model{font-family:inherit;font-size:22px;font-weight:650;fill:#3b6686}
+.baro-lab-route-label{font-family:inherit;font-size:14px;fill:#6c8395}
+.baro-lab-method{font-family:inherit;font-size:15px;fill:#547994;font-weight:600}
+.baro-lab-small{font-family:inherit;font-size:13px;fill:#71899b}
+.baro-learning-figure figcaption{text-align:center;font-size:11px;line-height:1.8;color:#71899b;margin-top:10px}
+.baro-learning-figure figcaption strong{font-weight:500;color:#67849a}
+.baro-lab-results{padding-left:26px;border-left:1px solid #e0e7ed;min-width:0}
+.baro-lab-results>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:20px}
+.baro-lab-results h5{font-size:13px;font-weight:600;color:#56738a;margin:0}
+.baro-lab-results>header>span{font-size:11px;color:#71899b}
+.baro-lab-results .baro-cer-chart{margin:0}
+.baro-lab-results .baro-cer-chart>div{margin:0 0 19px}
+.baro-lab-results .baro-cer-chart>div:last-child{margin-bottom:0}
+.baro-lab-results .baro-cer-chart dt{font-size:12px;color:#6e8598;margin-bottom:8px}
+.baro-lab-results .baro-cer-chart dd{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:14px;align-items:center}
+.baro-lab-results .baro-cer-chart i{width:var(--cer);height:9px;border-radius:2px;position:relative;overflow:hidden}
+.baro-lab-results .baro-cer-chart strong{font-size:20px;font-weight:650;text-align:right}
+.baro-lab-results .baro-cer-chart strong>span{font-size:11px}
+.baro-lab-finding{display:grid;grid-template-columns:145px minmax(0,1fr);gap:22px;align-items:baseline;border-top:1px solid #e1e8ed;margin-top:24px;padding:18px 0 19px}
+.baro-lab-finding h5{font-size:12px;color:#54738b;font-weight:600;margin:0}
+.baro-lab-finding p{font-size:12px;line-height:1.85;color:#6c8293;margin:0;word-break:keep-all}
+.baro-lab-finding p strong{font-weight:650;color:#385e79}
+.baro-next-development{display:grid;grid-template-columns:145px minmax(0,1fr);gap:22px;margin-top:24px;padding-inline:28px;align-items:baseline}
+.baro-next-development>h4{font-size:13px;font-weight:600;color:#55768e;margin:0;line-height:1.6}
+.baro-next-development>ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;margin:0;padding:0}
+.baro-next-development li{position:relative;min-width:0}
+.baro-next-development li>span{position:absolute;left:-23px;top:3px;font-size:10px;color:#7b94a7}
+.baro-next-development h5{font-size:13px;font-weight:600;color:#54758e;line-height:1.7;margin:0 0 4px}
+.baro-next-development p{font-size:12px;color:#748b9d;line-height:1.8;margin:0;word-break:keep-all}
+.baro-stt-study>.baro-experiment-note{font-size:10px;margin:20px 28px 0;color:#7e94a5}
+.baro-lab-packet-direct{offset-path:path('M162 120H211V57H437');offset-distance:40%;animation:baro-data-travel 5.5s linear infinite}
+.baro-lab-packet-distill{offset-path:path('M162 151H211V192H251');offset-distance:62%;animation:baro-data-travel 4.6s linear infinite;animation-delay:-2s}
+.baro-lab-packet-teacher{offset-path:path('M404 192H437');offset-distance:35%;animation:baro-data-travel 3.3s linear infinite;animation-delay:-1s}
+.baro-lab-results .baro-cer-chart i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff65,transparent);transform:translateX(-100%);animation:baro-result-scan 7s linear infinite}
+.baro-lab-results .baro-cer-chart>div:nth-child(2) i::after{animation-delay:-2s}.baro-lab-results .baro-cer-chart>div:nth-child(3) i::after{animation-delay:-4s}
+@media(max-width:1000px){.baro-stt-goal{gap:18px}.baro-stt-goal strong{font-size:15px}.baro-goal-direction small{font-size:10px}.baro-stt-lab{padding-inline:20px}.baro-lab-comparison{gap:18px}.baro-lab-results{padding-left:18px}.baro-lab-results .baro-cer-chart strong{font-size:17px}.baro-lab-results .baro-cer-chart dd{grid-template-columns:minmax(0,1fr) 58px;gap:9px}.baro-lab-finding,.baro-next-development{grid-template-columns:115px minmax(0,1fr);gap:18px}.baro-next-development>ol{gap:16px}.baro-next-development li{gap:6px}.baro-next-development li:not(:last-child)::after{right:-10px}}
+@media(max-width:760px){.baro-stt-goal{grid-template-columns:1fr;gap:12px;padding-bottom:21px}.baro-stt-goal>div{gap:12px}.baro-stt-goal p{gap:2px}.baro-stt-goal p>span{font-size:10px}.baro-stt-goal strong{font-size:15px}.baro-stt-goal>div>svg{width:25px;height:25px}.baro-goal-direction{flex-direction:row;margin-left:37px;gap:12px}.baro-goal-direction svg{order:-1;flex:none;width:28px}.baro-goal-direction small{font-size:10px}.baro-stt-lab{padding:19px 16px 0}.baro-lab-heading h4{font-size:17px}.baro-lab-comparison{grid-template-columns:1fr;gap:24px;margin-top:22px}.baro-learning-figure{margin-inline:-6px}.baro-learning-figure>svg{aspect-ratio:640/260}.baro-learning-figure figcaption{font-size:10px;margin-top:12px}.baro-lab-results{padding:20px 0 0;border-left:0;border-top:1px solid #e2e9ee}.baro-lab-results>header{margin-bottom:18px}.baro-lab-results .baro-cer-chart>div{margin-bottom:17px}.baro-lab-results .baro-cer-chart dt{font-size:11px}.baro-lab-results .baro-cer-chart strong{font-size:18px}.baro-lab-finding{grid-template-columns:1fr;gap:8px;padding-block:16px 19px;margin-top:22px}.baro-lab-finding p{font-size:11px;line-height:1.9}.baro-next-development{grid-template-columns:1fr;gap:16px;margin-top:24px}.baro-next-development>ol{grid-template-columns:1fr;gap:16px}.baro-next-development li{gap:12px}.baro-next-development li:not(:last-child)::after{display:none}.baro-next-development h5{font-size:12px;margin-bottom:2px}.baro-next-development p{font-size:11px}.baro-stt-study>.baro-experiment-note{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.baro-stt-lab *,.baro-stt-lab *::after{animation:none!important}.baro-lab-results .baro-cer-chart i::after{display:none}}
+@media print{.baro-stt-lab *,.baro-stt-lab *::after{animation:none!important}.baro-lab-results .baro-cer-chart i::after{display:none}.baro-stt-goal{grid-template-columns:max-content minmax(90px,1fr) max-content}.baro-lab-comparison{grid-template-columns:1.35fr 1fr}.baro-lab-results{border-left:1px solid #e0e7ed;padding:0 0 0 20px}.baro-next-development{grid-template-columns:120px minmax(0,1fr)}.baro-next-development>ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.baro-learning-figure>.baro-learning-wide{display:none}.baro-learning-figure>.baro-learning-narrow{display:block;aspect-ratio:360/285}.baro-learning-narrow .baro-lab-input{font-size:14px}.baro-learning-narrow .baro-lab-model{font-size:18px}.baro-learning-narrow .baro-lab-method{font-size:13px}.baro-learning-narrow .baro-lab-route-label{font-size:12px}.baro-learning-narrow .baro-lab-small{font-size:12px}.baro-learning-narrow .baro-lab-packet-direct{offset-path:path('M102 115H124V40H207')}.baro-learning-narrow .baro-lab-packet-distill{offset-path:path('M102 148H124V209H150')}.baro-learning-narrow .baro-lab-packet-teacher{offset-path:path('M240 209H268')}}
+@media print{.baro-learning-figure>.baro-learning-wide{display:block;aspect-ratio:640/260}.baro-learning-figure>.baro-learning-narrow{display:none}}
+@media(min-width:761px) and (max-width:1000px){.baro-stt-goal{grid-template-columns:minmax(190px,.85fr) 32px minmax(0,1.15fr);gap:22px}.baro-stt-goal>div{gap:14px}.baro-stt-goal>div>svg{width:36px;height:36px}.baro-stt-goal strong{font-size:18px}.baro-stt-goal p>small{font-size:11px}.baro-goal-connector{width:32px}}
+@media(max-width:760px){.baro-stt-goal{grid-template-columns:1fr;gap:11px;padding-bottom:22px}.baro-stt-goal>div{gap:16px}.baro-stt-goal>div>svg{width:34px;height:34px}.baro-stt-goal p{gap:4px}.baro-stt-goal strong{font-size:18px}.baro-stt-goal p>small{font-size:11px}.baro-goal-connector{width:28px;height:24px;transform:rotate(90deg);margin-left:3px}}
+@media print{.baro-stt-goal{grid-template-columns:minmax(180px,.9fr) 32px minmax(0,1.1fr)}.baro-goal-connector{width:32px;transform:none;margin:0}}
+@media(min-width:761px) and (max-width:1000px){.baro-next-development{padding-inline:20px}.baro-next-development li>span{left:-20px}.baro-stt-study>.baro-experiment-note{margin-inline:20px}}
+@media(max-width:760px){.baro-next-development{padding-inline:0}.baro-next-development li{padding-left:26px}.baro-next-development li>span{left:0;top:1px}.baro-stt-study>.baro-experiment-note{margin-inline:0;font-size:10px}.baro-learning-narrow .baro-lab-packet-direct{offset-path:path('M102 115H124V40H268')}}
