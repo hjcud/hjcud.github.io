@@ -93,7 +93,7 @@ def compress(source, target, quality):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path, help='PDF saved through the native Chrome print UI')
+    parser.add_argument('source', type=Path, help='PDF rendered by Chrome with the portfolio print layout')
     args = parser.parse_args()
     DEST.mkdir(parents=True, exist_ok=True)
     high = DEST / 'portfolio-high-quality.pdf'

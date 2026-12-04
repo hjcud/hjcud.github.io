@@ -11,8 +11,16 @@
 #baro-sales .baro-award .case-outcome-body small{font-size:10px;font-weight:400;color:#7b8995;line-height:1.7}
 @media(max-width:760px){#baro-sales .baro-award{margin-top:20px;gap:11px}#baro-sales .baro-award .case-outcome-body strong{font-size:13px}}
 @media print{#baro-sales .baro-award{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}}
-.baro-project-links{display:flex;gap:24px;font-size:12px;font-weight:600;margin-top:20px}
+.baro-project-links{margin-top:20px}
 .baro-project-links a,.baro-inline-link{color:#29658d}
+.baro-project-links .baro-landing-card{display:grid;grid-template-columns:22px minmax(0,1fr) 16px;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:320px;padding:14px;border:1px solid #cbd9e3;border-radius:6px;background:#fff;color:#58748a;text-decoration:none;transition:border-color .16s,background-color .16s}
+.baro-landing-icon{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.baro-landing-copy{display:grid;gap:3px;min-width:0}
+.baro-landing-copy>span{color:#708393;font-size:11px;line-height:1.6}
+.baro-landing-copy>strong{color:#36566f;font-size:14px;font-weight:650;line-height:1.5}
+.baro-landing-arrow{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.baro-project-links .baro-landing-card:hover{border-color:#7c9fbc;background:#f8fbfd}
+.baro-project-links .baro-landing-card:focus-visible{outline:2px solid #1769ff;outline-offset:3px}
 #baro-sales .project-visual>.media{background:transparent;border:0;border-radius:0;overflow:visible}
 #baro-sales .screenshot-stage{aspect-ratio:8/5;background:transparent;border:0;border-radius:0;box-shadow:none}
 #baro-sales .case-entry-picture{background:#fff}
@@ -137,4 +145,4 @@
 @media(max-width:1000px){.baro-ui-story{gap:30px;padding-inline:0}.baro-screen-grid{gap:10px}.baro-screen-grid figcaption span{font-size:9px}.baro-research-grid{gap:28px}.baro-experiment-result{padding-left:24px}.baro-experiment-result header{display:block}.baro-experiment-result header h4{margin-bottom:2px}.baro-cer-chart{margin-top:22px}}
 @media(max-width:760px){.baro-ui-story{grid-template-columns:1fr;gap:28px;padding-top:34px}.baro-story-copy h3{font-size:22px}.baro-story-copy h3 br{display:none}.baro-screen-grid{gap:10px}.baro-screen-grid button{border-radius:9px}.baro-screen-grid figcaption b{font-size:12px}.baro-screen-grid figcaption span{display:none}.baro-research-grid{grid-template-columns:1fr;gap:30px}.baro-experiment-result{padding:26px 0 0;border-left:0;border-top:1px solid #d8e1e9}.baro-stt-context{font-size:13px}.baro-mobile-break{display:block}.baro-status{font-size:9px;padding-left:10px;margin-left:10px}.baro-experiment-result header{display:flex}}
 @media(prefers-reduced-motion:reduce){.baro-screen-grid button{transition:none}.baro-screen-grid button:hover{transform:none}}
-@media print{.baro-ui-story{grid-template-columns:.8fr 1.5fr;gap:24px;break-inside:avoid}.baro-research-grid{grid-template-columns:1fr 1fr;gap:24px}.baro-experiment-result{border-left:1px solid #d8e1e9;padding:0 0 0 20px}.baro-project-links a::after{content:' (' attr(href) ')';font-size:8px}.baro-stt-study{break-inside:avoid}.baro-cer-chart i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.baro-ui-story{grid-template-columns:.8fr 1.5fr;gap:24px;break-inside:avoid}.baro-research-grid{grid-template-columns:1fr 1fr;gap:24px}.baro-experiment-result{border-left:1px solid #d8e1e9;padding:0 0 0 20px}.baro-project-links a:not(.baro-landing-card)::after{content:' (' attr(href) ')';font-size:8px}.baro-stt-study{break-inside:avoid}.baro-cer-chart i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

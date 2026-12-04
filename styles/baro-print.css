@@ -6,3 +6,5 @@
 #baro-sales .baro-ai-disclosure-toggle{grid-template-columns:38px minmax(0,1fr)}
 #baro-sales .baro-future-toggle{grid-template-columns:minmax(0,1fr)}
 #baro-sales :is(.baro-appointment-case,.baro-ai-steps>li,.baro-stt-lab,.baro-next-development){break-inside:avoid}
+#baro-sales .baro-ai-development>.case-summary-heading{break-after:avoid}
+#baro-sales .baro-ai-workflow{break-inside:avoid}

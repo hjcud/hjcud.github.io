@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T11:23:34.039861+00:00",
+  "generatedAt": "2026-12-04T14:32:52.343588+00:00",
   "pages": 6,
-  "indexSha256": "10ff8b94c29d670cceba78f749601db3a687d65e2a2f195eaf8f8aee13701530",
+  "indexSha256": "8c1d8363b0a1c62b38d19402b15a63829a268fce6936924444d2fbdbe8e069d3",
   "files": {
     "high": {
       "url": "portfolio-high-quality.pdf",
       "filename": "손현준_포트폴리오_고화질.pdf",
-      "bytes": 16760525,
-      "sha256": "5bb78ce5b8a8da84ea7c7f777df6c9c565b000810e2215ab299f722944761aa5"
+      "bytes": 16609325,
+      "sha256": "673066644f3ac7b942fd7786afe0fcc5a1275876864841c2cb9dff91d290b787"
     },
     "submission": {
       "url": "portfolio-submission.pdf",
       "filename": "손현준_포트폴리오_제출용.pdf",
-      "bytes": 9781063,
-      "sha256": "dc158565df23e18aae119fe173c28e39ec55fef62c8db0e9bcd6362c3a895756"
+      "bytes": 9629982,
+      "sha256": "ea0de79648f34d09f348c0bbec17dff5b4b7a667e16ee1b93af6ee96d61fb626"
     }
   },
   "verification": {
@@ -23,89 +23,89 @@
     "pages": [
       {
         "page": 1,
-        "characters": 1284,
+        "characters": 1294,
         "links": 10
       },
       {
         "page": 2,
-        "characters": 1287,
+        "characters": 1291,
         "links": 0
       },
       {
         "page": 3,
-        "characters": 1813,
+        "characters": 1777,
         "links": 3
       },
       {
         "page": 4,
-        "characters": 1146,
+        "characters": 1132,
         "links": 2
       },
       {
         "page": 5,
-        "characters": 1467,
+        "characters": 791,
         "links": 1
       },
       {
         "page": 6,
-        "characters": 1608,
+        "characters": 2398,
         "links": 1
       }
     ],
     "jpegQuality": 80,
     "compressedImages": [
       {
-        "object": 184,
+        "object": 74,
         "width": 1600,
         "height": 900
       },
       {
-        "object": 2724,
+        "object": 2635,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2751,
+        "object": 2662,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2754,
+        "object": 2665,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2757,
+        "object": 2668,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2760,
+        "object": 2671,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2822,
+        "object": 2718,
         "width": 1254,
         "height": 1254
       },
       {
-        "object": 3199,
+        "object": 3093,
         "width": 1286,
         "height": 964
       },
       {
-        "object": 3225,
+        "object": 3098,
         "width": 1280,
         "height": 720
       }
     ]
   },
   "sources": {
-    "index.html": "10ff8b94c29d670cceba78f749601db3a687d65e2a2f195eaf8f8aee13701530",
+    "index.html": "8c1d8363b0a1c62b38d19402b15a63829a268fce6936924444d2fbdbe8e069d3",
     "scripts/portfolio-pdf-renderer.js": "044ba2f365fa29bcf006a6e9780dc1c1698683053f2b7dfc01341410a428f027",
     "styles/portfolio-print.css": "0e52e7b0d2357466ea69dcac12e01575d053d389242f743028745a9e9c197fa5",
-    "styles/baro-print.css": "00817151aafc55cb6875cb6a7a61ce6e9c699eacbf20ecd457d765733ca1c7c4",
+    "styles/baro-print.css": "b5ef5d32e3a7a15a4c2f11b621ffcf38dbeab91172924acf82f3dbdd4535d573",
     "scripts/app.js": "aaa7f9bdd9672e3f596f7e668786c1d3fe2c0aba4ded31cb15eae27ba5a373c9",
     "scripts/baro-stt-motion.js": "cd87ca52eeef5a0262e3874a27213c80970e021978fffd30a0e72245588d2981",
     "scripts/carousel-controls.js": "95473eca6523fa2fbd557c838b9ed8f7a5e60dab05cce5582e16e551580139b3",
@@ -131,9 +131,9 @@
     "styles/project-entry.css": "e9f20287df0d22c8b5de42d77fa4c809413c8bffdeae7d95e69b91e04032f82b",
     "styles/project-reading.css": "7583e7512867283299edaa9ab8926151520322f0b7ce1493ec04802d9956c115",
     "styles/project-tags.css": "090a50b7ab8139d4a0a4536fe7e59b9286c9a8668f82142a92eaadbc0186bcc8",
-    "styles/projects/baro-ai.css": "6a90b0844fad924736a473158dbe0f9bb53e2c27adb642030abf03a603edc488",
-    "styles/projects/baro-stt.css": "14782a9b28c24db1456793ab2e6a8e2cb3d6fd19cdd39dc108ac9bf9fb5bed83",
-    "styles/projects/baro.css": "a1722fcb0e0189fa6afdecc81710d17112cd4d6fb7b091943eb232414e244545",
+    "styles/projects/baro-ai.css": "51938a9dd4b28dd3b8e2b31ffed04094caab684557b35f94a92d7e1fc5e4fcc5",
+    "styles/projects/baro-stt.css": "0a842e99f1dc220ae405a0a642ac428efb02b1c1d2a1d804ca40a6a01372cdef",
+    "styles/projects/baro.css": "07df7a21410be461d278fb13967a39cdb9da439068136397fa6405a4ad7e9f83",
     "styles/projects/pixel-mat.css": "e1f1d69300c27f8d124ee00ee600f68fdb5fada0fd906a12a46abbd68b85badb",
     "styles/projects/shimanami.css": "262475bf1197c57787f4f0340cdfe66b1d1943432a96a64c386478533533d265",
     "styles/projects/shinjuku.css": "6cfd619a19de7be2b1716a43840436ef09729bac5989f2b71835904cc4cfecc7",
