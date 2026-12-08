@@ -60,6 +60,20 @@
 .baro-lab-results .baro-cer-chart i{width:var(--cer);height:9px;border-radius:2px;position:relative;overflow:hidden}
 .baro-lab-results .baro-cer-chart strong{font-size:20px;font-weight:650;text-align:right}
 .baro-lab-results .baro-cer-chart strong>span{font-size:11px}
+.baro-cer-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;color:#607b90}
+.baro-cer-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.baro-cer-table th,.baro-cer-table td{padding:12px 7px;vertical-align:middle;border-bottom:1px solid #e6edf2}
+.baro-cer-table th:first-child{width:40%;padding-left:0;text-align:left;font-weight:500;line-height:1.7;word-break:keep-all}
+.baro-cer-table thead th{text-align:right;font-size:11px;font-weight:500;line-height:1.7;padding-top:0;padding-bottom:10px}
+.baro-cer-table thead small{display:block;font-size:10px;font-weight:400;color:#7a8f9f}
+.baro-cer-table tbody tr:last-child>*{border-bottom:0}
+.baro-cer-table td{text-align:right;font-variant-numeric:tabular-nums}
+.baro-cer-table td strong{display:block;color:#59788f;font-size:18px;line-height:1.4;font-weight:500}
+.baro-cer-table td .baro-cer-best{color:#2e6288;font-weight:750}
+.baro-cer-table td i{display:block;width:var(--cer);height:4px;margin:7px 0 0 auto;background:#a9bdcc;border-radius:1px}
+.baro-cer-table tbody tr:nth-child(2) i{background:#7d9fb9}
+.baro-cer-table tbody tr:nth-child(3) i{background:#507f9f}
+@media(max-width:760px){.baro-cer-table th,.baro-cer-table td{padding-inline:5px}.baro-cer-table th:first-child{width:39%}.baro-learning-narrow .baro-lab-model{font-size:16px}}
 
 
 

@@ -9,7 +9,7 @@
  notice.setAttribute('aria-labelledby','portfolio-pdf-dialog-title');
  notice.setAttribute('aria-describedby','portfolio-pdf-dialog-description');
  notice.innerHTML=`<h2 id="portfolio-pdf-dialog-title">PDF 저장</h2>
- <div id="portfolio-pdf-dialog-description"><p class="pdf-dialog-lead">애니메이션은 <strong>정지 도식으로 저장</strong>됩니다.</p><p>조작 안내는 제외하고 상세 설명은 펼친 상태로 저장됩니다.<br>PDF 상단에서 웹 포트폴리오로 이동할 수 있습니다.</p></div>
+ <div id="portfolio-pdf-dialog-description"><p class="pdf-dialog-lead">움직이는 도식은 <strong>정지된 화면으로 저장</strong>됩니다.</p><p>조작 안내는 제외하고 상세 설명은 펼친 상태로 저장됩니다.<br>PDF 상단에서 웹 포트폴리오로 이동할 수 있습니다.</p></div>
  <form><fieldset class="pdf-quality-options"><legend class="sr-only">PDF 화질 선택</legend>
  <label class="pdf-quality-option"><input type="radio" name="quality" value="high"><span><span class="pdf-quality-heading"><strong>고용량 · 고화질</strong><small data-pdf-size="high">불러오는 중</small></span><span class="pdf-quality-description">원본 이미지 화질 유지</span></span></label>
  <label class="pdf-quality-option"><input type="radio" name="quality" value="submission" checked><span><span class="pdf-quality-heading"><strong>저용량 · 제출용</strong><small data-pdf-size="submission">불러오는 중</small></span><span class="pdf-quality-description">이미지 압축 · 10 MB 미만</span></span></label>
@@ -35,9 +35,15 @@
    }
    if(manifest.files.submission.bytes>=10000000)throw Error('Submission PDF too large');
    const index=await fetch(new URL('index.html',document.baseURI),{cache:'no-store'});
-   if(!index.ok||await sha256(new TextEncoder().encode((await index.text()).replace(/\r\n/g,'\n')))!==manifest.indexSha256)throw Error('PDF source outdated');
+   if(!index.ok)throw Error('PDF source unavailable');
+   const outdated=await sha256(new TextEncoder().encode((await index.text()).replace(/\r\n/g,'\n')))!==manifest.indexSha256;
    if(!notice.open||request!==generation)return;
    files=manifest.files;
+   if(outdated){
+    const generated=new Date(manifest.generatedAt);
+    const date=Number.isNaN(generated.getTime())?'이전에 저장한':generated.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
+    message.textContent=`PDF는 ${date} 기준이며, 최근 웹 수정 내용은 추후 반영됩니다.`;
+   }
    for(const kind of ['high','submission'])notice.querySelector('[data-pdf-size="'+kind+'"]').textContent=(files[kind].bytes/1000000).toFixed(2)+' MB';
    save.disabled=false;
   }catch(error){if(notice.open&&request===generation)message.textContent='현재 페이지의 PDF를 불러오지 못하였습니다. 잠시 후 다시 시도해 주세요.';console.error(error);}

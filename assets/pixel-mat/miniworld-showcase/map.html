@@ -11,11 +11,11 @@
 </head>
 <body>
  <header>
-  <div><h1>Miniworld · 해안가 마을</h1><p>Pixel Mat 제작 리소스를 배치한 실제 Unity 카메라 캡처</p></div>
+  <div><h1>Miniworld · 해안가 마을</h1><p>Pixel Mat으로 만든 리소스를 배치한 뒤 Unity 카메라로 캡처하였습니다.</p></div>
   <nav aria-label="지도 보기 조절"><button id="fit" type="button">전체 보기</button><button id="native" type="button">100%</button><button id="minus" type="button" aria-label="지도 축소">−</button><span id="zoom" aria-label="현재 확대 배율">100%</span><button id="plus" type="button" aria-label="지도 확대">+</button></nav>
  </header>
  <main><canvas id="map" tabindex="0" aria-label="Miniworld 지도. 휠로 확대하고 드래그로 이동합니다. 방향키로 이동하고 더하기와 빼기 키로 확대와 축소할 수 있습니다."></canvas><div id="message">지도를 불러오는 중…</div></main>
- <footer><p>휠 · 두 손가락으로 확대 / 드래그 · 방향키로 이동</p><p><a href="../../../#pixel-mat">포트폴리오로 돌아가기</a> · <a href="coastal-map.png?v=20261123-building-lines-v14" target="_blank" rel="noopener noreferrer">전체 이미지</a></p></footer>
+ <footer><p>휠 · 두 손가락으로 확대 / 드래그 · 방향키로 이동</p><p><a href="../../../#pixel-mat">포트폴리오로 돌아가기</a> · <a href="coastal-map.png?v=20261123-building-lines-v14" target="_blank" rel="noopener noreferrer">원본 이미지 열기</a></p></footer>
  <script>
  const canvas=document.querySelector('#map'),ctx=canvas.getContext('2d'),box=canvas.parentElement,mapImage=new Image(),message=document.querySelector('#message'),zoomLabel=document.querySelector('#zoom');
  let W=0,H=0,scale=1,tx=0,ty=0,ready=false,gesture=null;const pointers=new Map();

@@ -102,7 +102,7 @@
  function reflectControl(){
   control.hidden=reduced.matches;
   control.setAttribute('aria-pressed',String(paused));
-  control.setAttribute('aria-label',paused?'AI 개발 흐름 애니메이션 재생':'AI 개발 흐름 애니메이션 일시정지');
+  control.setAttribute('aria-label',paused?'AI 개발 절차 시연 재생':'AI 개발 절차 시연 일시정지');
   control.textContent=paused?'▷':'Ⅱ';
  }
  control.addEventListener('click',()=>{paused=!paused;reflectControl();schedule();});
