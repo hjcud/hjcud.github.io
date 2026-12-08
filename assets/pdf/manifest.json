@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T14:32:52.343588+00:00",
-  "pages": 6,
-  "indexSha256": "8c1d8363b0a1c62b38d19402b15a63829a268fce6936924444d2fbdbe8e069d3",
+  "generatedAt": "2026-12-08T03:14:07.448838+00:00",
+  "pages": 7,
+  "indexSha256": "ccf68b8543588388284b012861bc5f68d438290091cad849cd50d84b7f41beb4",
   "files": {
     "high": {
       "url": "portfolio-high-quality.pdf",
       "filename": "손현준_포트폴리오_고화질.pdf",
-      "bytes": 16609325,
-      "sha256": "673066644f3ac7b942fd7786afe0fcc5a1275876864841c2cb9dff91d290b787"
+      "bytes": 16687359,
+      "sha256": "797cb79b49d2aa22a05de4ff33e7e6849dee216d7c232244460c49a66cc17c5a"
     },
     "submission": {
       "url": "portfolio-submission.pdf",
       "filename": "손현준_포트폴리오_제출용.pdf",
-      "bytes": 9629982,
-      "sha256": "ea0de79648f34d09f348c0bbec17dff5b4b7a667e16ee1b93af6ee96d61fb626"
+      "bytes": 9708578,
+      "sha256": "601f1f615cd52299884e6e908867e1bae7e11725607a95253c2f9341f997b108"
     }
   },
   "verification": {
@@ -23,32 +23,37 @@
     "pages": [
       {
         "page": 1,
-        "characters": 1294,
+        "characters": 1302,
         "links": 10
       },
       {
         "page": 2,
-        "characters": 1291,
+        "characters": 1432,
         "links": 0
       },
       {
         "page": 3,
-        "characters": 1777,
+        "characters": 1781,
         "links": 3
       },
       {
         "page": 4,
-        "characters": 1132,
+        "characters": 606,
         "links": 2
       },
       {
         "page": 5,
-        "characters": 791,
+        "characters": 1124,
         "links": 1
       },
       {
         "page": 6,
-        "characters": 2398,
+        "characters": 1953,
+        "links": 0
+      },
+      {
+        "page": 7,
+        "characters": 1341,
         "links": 1
       }
     ],
@@ -60,58 +65,58 @@
         "height": 900
       },
       {
-        "object": 2635,
+        "object": 2727,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2662,
+        "object": 2754,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2665,
+        "object": 2757,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2668,
+        "object": 2760,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2671,
+        "object": 2763,
         "width": 842,
         "height": 1192
       },
       {
-        "object": 2718,
+        "object": 2810,
         "width": 1254,
         "height": 1254
       },
       {
-        "object": 3093,
+        "object": 3174,
         "width": 1286,
         "height": 964
       },
       {
-        "object": 3098,
+        "object": 3179,
         "width": 1280,
         "height": 720
       }
     ]
   },
   "sources": {
-    "index.html": "8c1d8363b0a1c62b38d19402b15a63829a268fce6936924444d2fbdbe8e069d3",
+    "index.html": "ccf68b8543588388284b012861bc5f68d438290091cad849cd50d84b7f41beb4",
     "scripts/portfolio-pdf-renderer.js": "044ba2f365fa29bcf006a6e9780dc1c1698683053f2b7dfc01341410a428f027",
-    "styles/portfolio-print.css": "0e52e7b0d2357466ea69dcac12e01575d053d389242f743028745a9e9c197fa5",
-    "styles/baro-print.css": "b5ef5d32e3a7a15a4c2f11b621ffcf38dbeab91172924acf82f3dbdd4535d573",
+    "styles/portfolio-print.css": "48107d7a8aac268a753ff6166321144257e31e281d45d00de737637d0c4d3aa9",
+    "styles/baro-print.css": "e756f18add318fba8fa5cf9412ef2cb08c95ea7b8b4e498910f83b50db261511",
     "scripts/app.js": "aaa7f9bdd9672e3f596f7e668786c1d3fe2c0aba4ded31cb15eae27ba5a373c9",
     "scripts/baro-stt-motion.js": "cd87ca52eeef5a0262e3874a27213c80970e021978fffd30a0e72245588d2981",
     "scripts/carousel-controls.js": "95473eca6523fa2fbd557c838b9ed8f7a5e60dab05cce5582e16e551580139b3",
     "scripts/measurement-note.js": "67cc3791bc47ee97e28f98d1b2c7f2354d4b1784b3017f8bea1d55a0bc781e43",
     "scripts/pixel-mat-connector.js": "d12188bce5ff3d539c9a07f3da7b623e6b4a88c1f9212f092efb2029bf96727e",
-    "scripts/profile-skills.js": "bea928d2de20ce9e635460b62405e2b334396f4b085d3025270c4f26079ba7be",
+    "scripts/profile-skills.js": "bd62d9105ce944fffa3c8b2865f3fa57f767f17ff637f6364c56d12b8bf7c2a6",
     "scripts/project-entry.js": "b8d921a56a49045b39904668bf8a5e576c85bca43b2b9bce0abded24bbdee1ef",
     "scripts/shimanami/flight-view.js": "cfa95280abdfffa76cff4f408d3c5bf023f6943c76369c1d0135cff850afd9d2",
     "scripts/shinjuku/traffic-comparisons.js": "15290d8d6ccf367a3ee273b88cb648cafed3c9e8d0fa78ad209b39d5fc07b0d6",
@@ -122,7 +127,7 @@
     "styles/carousel-controls.css": "72161b496e1b11c45b9792eebd63a842ce21615f2978732cc989218321cfd2ba",
     "styles/editorial.css": "6b36689cc0d60c2e2f96f630100889947c36df93be7141d1d7bac98beeba9d1a",
     "styles/measurement-note.css": "e27a6de70e7b4c1b6b028365469ccc137a59c99ccdf9d7b9b7f7494d27994b1b",
-    "styles/portfolio-refinements.css": "ec670994efb61b6b29c8e1075d1b62cb96a26f9adf33ec97a0ea8ac87aaea1f6",
+    "styles/portfolio-refinements.css": "74ce93ff6406cc7f705d12d82384f8d956ae521db0341255f71e420bb86b6843",
     "styles/print-control.css": "2f64729a45188a5f65c5389f314a0956bb40764599f190ba527ccc8ad977c898",
     "styles/problem-solving.css": "95be61d328a4f17497405de0f5df98a3a7963f4f53bf9f57ab04139a77f6eac1",
     "styles/profile.css": "9491aabf02d31c266809e7f10592b51a8d78c0e7b613c38096dc435a01f62efe",
@@ -132,7 +137,7 @@
     "styles/project-reading.css": "7583e7512867283299edaa9ab8926151520322f0b7ce1493ec04802d9956c115",
     "styles/project-tags.css": "090a50b7ab8139d4a0a4536fe7e59b9286c9a8668f82142a92eaadbc0186bcc8",
     "styles/projects/baro-ai.css": "51938a9dd4b28dd3b8e2b31ffed04094caab684557b35f94a92d7e1fc5e4fcc5",
-    "styles/projects/baro-stt.css": "0a842e99f1dc220ae405a0a642ac428efb02b1c1d2a1d804ca40a6a01372cdef",
+    "styles/projects/baro-stt.css": "c47740931bb0cacd73928b387721ae96e461375f22f91643baa8e87294630b1a",
     "styles/projects/baro.css": "07df7a21410be461d278fb13967a39cdb9da439068136397fa6405a4ad7e9f83",
     "styles/projects/pixel-mat.css": "e1f1d69300c27f8d124ee00ee600f68fdb5fada0fd906a12a46abbd68b85badb",
     "styles/projects/shimanami.css": "262475bf1197c57787f4f0340cdfe66b1d1943432a96a64c386478533533d265",

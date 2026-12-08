@@ -8,3 +8,5 @@
 #baro-sales :is(.baro-appointment-case,.baro-ai-steps>li,.baro-stt-lab,.baro-next-development){break-inside:avoid}
 #baro-sales .baro-ai-development>.case-summary-heading{break-after:avoid}
 #baro-sales .baro-ai-workflow{break-inside:avoid}
+#baro-sales .baro-ui-story{break-inside:avoid;padding-top:32px}
+#baro-sales .baro-future-work{break-inside:avoid}

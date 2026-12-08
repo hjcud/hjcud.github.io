@@ -62,7 +62,7 @@ h1,h2,h3,h4,h5,.problem-solving-heading{break-after:avoid}
 .featured-scroll-cue svg path{opacity:.65!important;transform:none!important}
 .featured-boundary-wave{display:none}
 .pm-after::before,.pm-after::after{animation:none!important}
-#pixel-mat .pm-map-example{padding-top:28px;break-inside:avoid}
+#pixel-mat .pm-map-example{padding-top:48px;break-inside:avoid}
 .i2s-implementation-details>div{content-visibility:visible}
 
 :focus{outline:none!important}.flight-tile-previous{display:none!important}.flight-tile-current{transform:none!important;opacity:1!important}.i2s-flow-connectors path{stroke-dashoffset:0!important;opacity:1!important}
